@@ -5,7 +5,7 @@
  * Trust Profile types - represents an agent's current trust state
  */
 
-import { PENALTY_RATIO_MAX, PENALTY_RATIO_MIN } from '@vorionsys/basis-spec';
+import { GAIN_RATE, PENALTY_RATIO_MAX, PENALTY_RATIO_MIN } from '@vorionsys/basis-spec';
 import type { ObservationTier, TrustBand } from './enums.js';
 
 /**
@@ -254,8 +254,9 @@ export const RISK_PROFILE_WINDOWS: Record<RiskProfile, number> = {
  * Configuration for asymmetric trust dynamics
  * Per ATSF v2.0: "Trust is hard to gain, easy to lose" (tier-scaled ratio)
  *
- * The default range is owned by the BASIS spec: PENALTY_RATIO_MIN and
- * PENALTY_RATIO_MAX in @vorionsys/basis-spec (canonical.ts), 3x to 10x.
+ * The defaults are owned by the BASIS spec (@vorionsys/basis-spec,
+ * canonical.ts): GAIN_RATE (0.05), and PENALTY_RATIO_MIN and
+ * PENALTY_RATIO_MAX, 3x to 10x.
  *
  * Failure penalty scales linearly from penaltyRatioMin at T0 (Sandbox) to
  * penaltyRatioMax at T7 (Autonomous). This allows early-stage agents room to
@@ -266,7 +267,7 @@ export interface TrustDynamicsConfig {
   /**
    * Logarithmic gain rate for positive evidence
    * Trust gain formula: delta = gainRate * log(1 + (ceiling - current))
-   * Default: 0.01 (slow gain)
+   * Default: GAIN_RATE from @vorionsys/basis-spec (0.05)
    */
   gainRate: number;
 
@@ -361,7 +362,7 @@ export interface TrustDynamicsConfig {
 
 /** Default trust dynamics configuration per ATSF v2.0 */
 export const DEFAULT_TRUST_DYNAMICS: TrustDynamicsConfig = {
-  gainRate: 0.01,                    // Logarithmic gain (slow)
+  gainRate: GAIN_RATE,               // Logarithmic gain, from the BASIS spec (0.05)
   penaltyRatioMin: PENALTY_RATIO_MIN, // T0 loss = 3x gainRate, from the BASIS spec
   penaltyRatioMax: PENALTY_RATIO_MAX, // T7 loss = 10x gainRate, from the BASIS spec
   cooldownHours: 168,                // 7 days after any drop
