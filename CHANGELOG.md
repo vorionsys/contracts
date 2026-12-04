@@ -19,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   who pass their own `penaltyRatioMin` are unaffected.
 - 0.2.0 to 0.4.2 already used 3 ("per BASIS spec"); 1.0.0 went back to 7
   without a changelog entry. This restores the spec value.
+- **`DEFAULT_TRUST_DYNAMICS.gainRate` is now 0.05, not 0.01.** It is imported
+  from `@vorionsys/basis-spec` (`GAIN_RATE` in canonical.ts), the same way as
+  the penalty range, so the documented gain and loss formulas now give the
+  spec's numbers. Both gains and losses are 5x larger than under 1.6.1 with
+  default settings, so the loss-to-gain ratio is unchanged and agents move
+  between tiers about 5x faster. Callers who pass their own `gainRate` are
+  unaffected. RFC-0008 (risk-weighted gain, 0.05 to 0.25 per action) is a
+  Draft in basis-spec and is not implemented here.
 
 ### Added
 
