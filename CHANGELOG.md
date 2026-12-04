@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-04
+
 ### Changed (behaviour change)
 
 - **`DEFAULT_TRUST_DYNAMICS.penaltyRatioMin` is now 3, not 7.** The penalty
